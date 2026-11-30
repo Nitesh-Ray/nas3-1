@@ -37,6 +37,7 @@ def all_data(
     indicator: str | None = None,
     frequency: str | None = None,
     base_year: str | None = None,
+    unit: str | None = None,
     db: Session = Depends(get_db),
 ):
     """Latest revision ka data + provenance (kis run / file se aaya).
@@ -55,6 +56,8 @@ def all_data(
         stmt = stmt.where(NasData.frequency == frequency)
     if base_year:
         stmt = stmt.where(NasData.base_year == base_year)
+    if unit:
+        stmt = stmt.where(NasData.unit == unit)
 
     out = []
     for row, audit in db.execute(stmt).all():

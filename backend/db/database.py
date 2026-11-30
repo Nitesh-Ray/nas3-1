@@ -9,6 +9,7 @@ Tables banane ke liye (backend folder se):
   uv run python -m db.database
 """
 import datetime as dt
+import os
 from pathlib import Path
 
 from sqlalchemy import (
@@ -16,12 +17,29 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
-# DB file backend/nas_data.db me banegi
+# DB file backend/nas_data.db me banegi (default: SQLite)
 DB_PATH = Path(__file__).resolve().parent.parent / "nas_data.db"
-DATABASE_URL = f"sqlite:///{DB_PATH}"
 
-# SQLite + FastAPI (multiple threads) ke liye check_same_thread=False zaroori hai
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# DATABASE_URL set ho to wahi use hoga (Postgres), warna SQLite.
+#   postgresql+psycopg://user:pass@host:5432/dbname
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_PATH}")
+
+# Neon / Render / Railway aksar "postgres://" ya "postgresql://" dete hain.
+# Hum psycopg (v3) driver use karte hain, isliye prefix badal dete hain.
+for prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(prefix):]
+        break
+
+IS_SQLITE = DATABASE_URL.startswith("sqlite")
+
+# SQLite + FastAPI (multiple threads) ke liye check_same_thread=False zaroori hai.
+# pool_pre_ping: Postgres ka purana (toota) connection use hone se pehle check ho jata hai.
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"check_same_thread": False} if IS_SQLITE else {},
+)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
@@ -101,4 +119,4 @@ def get_db():
 
 if __name__ == "__main__":
     init_db()
-    print(f"Tables ready: {DB_PATH}")
+    print(f"Tables ready: {'SQLite ' + str(DB_PATH) if IS_SQLITE else 'Postgres'}")

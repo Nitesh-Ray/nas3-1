@@ -178,6 +178,126 @@ export function sectorMatrix(rows: NasRow[], industries: string[], key: ValueKey
   return [...out.values()].sort((a, b) => Number(a.year) - Number(b.year))
 }
 
+/* ---------- Totals, expenditure, trade, official growth ---------- */
+
+/** Jin indicators ki rows institutional_sector ke hisaab se bati hoti hain (jaise GFCF):
+ *  pehle "total" row (sector khaali) lo; na mile to sectors ka sum. */
+export function annualTotal(rows: NasRow[], key: ValueKey): YearPoint[] {
+  const byYear = new Map<number, { label: string; groups: Map<string, number[]> }>()
+  for (const r of rows) {
+    const v = r[key]
+    if (r.year_int == null || v == null) continue
+    const y = byYear.get(r.year_int) ?? { label: r.year ?? String(r.year_int), groups: new Map() }
+    const g = r.institutional_sector ?? ''
+    const arr = y.groups.get(g) ?? []
+    arr.push(v)
+    y.groups.set(g, arr)
+    byYear.set(r.year_int, y)
+  }
+  return [...byYear.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([year, y]) => {
+      const total = y.groups.get('')
+      const value = total
+        ? median(total)
+        : [...y.groups.values()].reduce((sum, vals) => sum + median(vals), 0)
+      return { year, label: y.label, value }
+    })
+}
+
+export const EXPENDITURE = [
+  { indicator: 'Private Final Consumption Expenditure', name: 'Private consumption' },
+  { indicator: 'Government Final Consumption Expenditure', name: 'Government spending' },
+  { indicator: 'Gross Fixed Capital Formation', name: 'Investment (GFCF)' },
+  { indicator: 'Export of Goods and Services', name: 'Exports' },
+  { indicator: 'Import of Goods and Services', name: 'Imports' },
+] as const
+
+/** GDP ke expenditure components, saal-wise, ₹ lakh crore (current price). */
+export function expenditureMatrix(rows: NasRow[]): YearRow[] {
+  const out = new Map<number, YearRow>()
+  for (const { indicator, name } of EXPENDITURE) {
+    for (const p of annualTotal(rows.filter((r) => r.indicator === indicator), 'current_price')) {
+      const row = out.get(p.year) ?? { year: p.year, label: p.label }
+      row[name] = p.value / 1e5
+      out.set(p.year, row)
+    }
+  }
+  return [...out.values()].sort((a, b) => Number(a.year) - Number(b.year))
+}
+
+export interface TradeRow {
+  label: string
+  exports: number // ₹ lakh crore
+  imports: number
+  balance: number
+}
+
+export function tradeSeries(rows: NasRow[]): TradeRow[] {
+  const ex = annualTotal(rows.filter((r) => r.indicator === 'Export of Goods and Services'), 'current_price')
+  const im = new Map(
+    annualTotal(rows.filter((r) => r.indicator === 'Import of Goods and Services'), 'current_price').map((p) => [p.year, p.value]),
+  )
+  return ex.flatMap((p) => {
+    const m = im.get(p.year)
+    return m == null ? [] : [{ label: p.label, exports: p.value / 1e5, imports: m / 1e5, balance: (p.value - m) / 1e5 }]
+  })
+}
+
+/** Official "GDP Growth Rate" (unit %). Value current_price column me aati hai. */
+export function officialGrowth(rows: NasRow[]): GrowthPoint[] {
+  return annualSeries(rows.filter((r) => r.indicator === 'GDP Growth Rate'), 'current_price').map((p) => ({
+    ...p,
+    growth: p.value,
+  }))
+}
+
+/* ---------- Sector cards ---------- */
+
+/** Top `top` sectors + baaki sab "Others" (donut chart ke liye). */
+export function withOthers(items: IndustryValue[], top = 7): IndustryValue[] {
+  if (items.length <= top) return items
+  const rest = items.slice(top).reduce((s, i) => s + i.value, 0)
+  return [...items.slice(0, top), { industry: 'Others', value: rest }]
+}
+
+export interface SectorSummary {
+  industry: string
+  value: number // selected saal ki value
+  growth: number | null // selected saal ka YoY %
+  spark: number[] // selected saal tak ki history (sparkline)
+}
+
+export function sectorYears(rows: NasRow[]): number[] {
+  return [...new Set(rows.filter((r) => isSector(r.industry) && r.year_int != null).map((r) => r.year_int as number))].sort(
+    (a, b) => a - b,
+  )
+}
+
+/** Har sector ka selected saal ka card-data: value, YoY, sparkline. */
+export function sectorSummaries(rows: NasRow[], year: number, key: ValueKey): SectorSummary[] {
+  const byIndustry = new Map<string, NasRow[]>()
+  for (const r of rows) {
+    if (!isSector(r.industry)) continue
+    const arr = byIndustry.get(r.industry) ?? []
+    arr.push(r)
+    byIndustry.set(r.industry, arr)
+  }
+  const out: SectorSummary[] = []
+  for (const [industry, rs] of byIndustry) {
+    const series = yoyGrowth(annualSeries(rs, key))
+    const point = series.find((p) => p.year === year)
+    if (!point) continue
+    out.push({
+      industry,
+      value: point.value,
+      growth: point.growth,
+      spark: series.filter((p) => p.year <= year).map((p) => p.value),
+    })
+  }
+  return out.sort((a, b) => b.value - a.value)
+}
+
 /* ---------- Seasonality ---------- */
 
 export interface SeasonPoint {

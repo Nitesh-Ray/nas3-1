@@ -19,6 +19,11 @@ __pycache__/
 *.db
 backend/models/
 
+# Secrets (DATABASE_URL wagairah git me kabhi nahi)
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

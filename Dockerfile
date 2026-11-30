@@ -22,9 +22,9 @@ COPY backend/ ./
 COPY data /app/data
 COPY --from=web /web/dist /app/dist
 
-# Build ke waqt hi DB banao aur Prophet train karo -> container turant start hota hai
-RUN uv run --no-sync python -m etl.ingest
-
+# DB aur model start par banta hai (DATABASE_URL = Postgres ya SQLite). Ingest idempotent hai,
+# to har restart par dobara chalane se duplicate nahi banta.
 ENV PATH="/app/backend/.venv/bin:$PATH"
+ENV SERVE_DIST=1
 EXPOSE 8000
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "python -m etl.ingest && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

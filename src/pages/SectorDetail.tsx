@@ -11,7 +11,7 @@ const BASE = '2011-12'
 
 export default function SectorDetail() {
   const { name = '' } = useParams() // URL se sector ka naam (/sectors/Mining)
-  const gva = useAllData({ indicator: 'Gross Value Added', frequency: 'Annual', base_year: BASE })
+  const gva = useAllData({ indicator: 'Gross Value Added', frequency: 'Annual', base_year: BASE, unit: '₹ Crore' })
 
   const view = useMemo(() => {
     const all = gva.data ?? []

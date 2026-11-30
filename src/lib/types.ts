@@ -79,4 +79,5 @@ export interface DataFilters {
   indicator?: string
   frequency?: string
   base_year?: string
+  unit?: string
 }

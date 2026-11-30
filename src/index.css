@@ -5,24 +5,32 @@
 
 /* ---- Design tokens (light) ---- */
 :root {
-  --paper: #f4f1ea;
-  --ink: #111111;
-  --volt: #d4ff3a;
-  --credit: #0a8f4e;
+  --paper: #f2f0e9;
+  --ink: #0a0a0a;
+  --volt: #d4ff3a; /* highlight (nav active, table header) */
+  --cobalt: #2b2bff; /* accent: shadows, links, live dot */
+  --mint: #00d97e; /* bade fills (chips, eyebrow) */
+  --alert: #ff2e2e;
+  --credit: #0a8f4e; /* text ke liye (paper par readable) */
   --debit: #d6303a;
   --muted: #6b675e;
-  --line: #111111;
+  --line: #0a0a0a;
+  --rule: rgba(0, 0, 0, 0.06); /* ledger ki lines */
 }
 
 /* ---- Design tokens (dark) ---- */
 .dark {
-  --paper: #111214;
-  --ink: #f4f1ea;
+  --paper: #0a0a0a;
+  --ink: #f2f0e9;
   --volt: #d4ff3a;
+  --cobalt: #6b6bff;
+  --mint: #00d97e;
+  --alert: #ff4d4d;
   --credit: #3ddc84;
   --debit: #ff6b6b;
   --muted: #9a968c;
-  --line: #f4f1ea;
+  --line: #f2f0e9;
+  --rule: rgba(255, 255, 255, 0.05);
 }
 
 /* Tokens ko Tailwind classes me badlo: bg-paper, text-ink, border-line ... */
@@ -30,6 +38,9 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-volt: var(--volt);
+  --color-cobalt: var(--cobalt);
+  --color-mint: var(--mint);
+  --color-alert: var(--alert);
   --color-credit: var(--credit);
   --color-debit: var(--debit);
   --color-muted: var(--muted);
@@ -44,10 +55,151 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
     margin: 0;
+    /* Ledger (khata) paper: har 32px par halki line */
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      var(--rule) 31px,
+      var(--rule) 32px
+    );
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
   }
 }
 
-/* Page badalne par halka fade-in (motion band ho to nahi chalta) */
+/* ---- Neo-brutalist building blocks ---- */
+
+/* Chhota label (jaise "LIVE LEDGER FEED") */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: var(--mint);
+  border: 3px solid var(--line);
+  box-shadow: 5px 5px 0 var(--line);
+}
+
+/* +x.x% / -x.x% wala chip */
+.delta-chip {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2.5px solid var(--line);
+  box-shadow: 3px 3px 0 var(--line);
+}
+.delta-chip.up {
+  background: var(--mint);
+  color: #0a0a0a;
+}
+.delta-chip.down {
+  background: var(--alert);
+  color: #f2f0e9;
+}
+
+/* Navbar ki gol goli (pill) */
+.pill {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2.5px solid var(--line);
+  border-radius: 9999px;
+  box-shadow: 3px 3px 0 var(--line);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.pill:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.pill.is-active,
+.pill[data-state='active'] {
+  background: var(--cobalt);
+  color: #fff;
+}
+.pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+/* Bada clickable card: hover par shadow badhti hai */
+.b-card {
+  position: relative;
+  display: block;
+  padding: 1.75rem;
+  background: var(--paper);
+  border: 3px solid var(--line);
+  box-shadow: 8px 8px 0 var(--line);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.b-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 12px 12px 0 var(--line);
+}
+
+/* Live dot ki dhadkan */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+.live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: #0a0a0a;
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* Naya event feed me upar se aaye */
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.feed-in {
+  animation: feed-in 0.35s ease-out;
+}
+
+/* Page badalne par halka fade-in */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -58,13 +210,19 @@
     transform: none;
   }
 }
-
 .fade-in {
   animation: fade-in 0.25s ease-out;
 }
 
+/* Motion band karne wale users ke liye sab animation off */
 @media (prefers-reduced-motion: reduce) {
-  .fade-in {
+  .fade-in,
+  .feed-in,
+  .live-dot {
     animation: none;
+  }
+  .b-card,
+  .pill {
+    transition: none;
   }
 }

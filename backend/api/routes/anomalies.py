@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from db.database import NasData, get_db
+from events import publish
 
 router = APIRouter()
 
@@ -56,6 +57,7 @@ def approve(row_id: int, db: Session = Depends(get_db)):
     row = _get_or_404(db, row_id)
     row.flagged_for_review = False
     db.commit()
+    publish("review", f"Row #{row_id} approved ({row.indicator or 'data'})")
     return {"status": "approved", "id": row_id}
 
 
@@ -66,4 +68,5 @@ def reject(row_id: int, db: Session = Depends(get_db)):
     row.is_rejected = True
     row.flagged_for_review = False
     db.commit()
+    publish("review", f"Row #{row_id} rejected ({row.indicator or 'data'})")
     return {"status": "rejected", "id": row_id}

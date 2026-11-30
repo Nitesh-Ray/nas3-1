@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from db.database import get_db
+from events import publish
 from ml import gdp_forecast as gf
 
 router = APIRouter()
@@ -44,9 +45,11 @@ def backtest(test_year: int | None = None, db: Session = Depends(get_db)):
 def train(db: Session = Depends(get_db)):
     """Model dobara train karo (ingestion ke baad bhi apne aap hota hai)."""
     try:
-        return {"status": "trained", **gf.fit_and_save(db)}
+        meta = gf.fit_and_save(db)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
+    publish("model", f"Prophet retrained on {meta['n_points']} quarters")
+    return {"status": "trained", **meta}
 
 
 @router.get("/status")

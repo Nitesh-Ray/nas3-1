@@ -54,6 +54,7 @@ def load_training_df(db: Session, base_year: str = "2011-12", max_year: int | No
         NasData.indicator == INDICATOR,
         NasData.frequency == "Quarterly",
         NasData.base_year == base_year,
+        NasData.unit == "₹ Crore",
         NasData.year_int.is_not(None),
         NasData.quarter.is_not(None),
         NasData.constant_price.is_not(None),

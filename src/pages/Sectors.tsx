@@ -25,7 +25,7 @@ function Mover({ industry, growth }: { industry: string; growth: number | null }
 }
 
 export default function Sectors() {
-  const gva = useAllData({ indicator: 'Gross Value Added', frequency: 'Annual', base_year: BASE })
+  const gva = useAllData({ indicator: 'Gross Value Added', frequency: 'Annual', base_year: BASE, unit: '₹ Crore' })
 
   const view = useMemo(() => {
     const rows = gva.data ?? []

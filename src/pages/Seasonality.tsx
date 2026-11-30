@@ -10,6 +10,7 @@ export default function Seasonality() {
     indicator: 'Gross Domestic Product',
     frequency: 'Quarterly',
     base_year: '2011-12',
+    unit: '₹ Crore',
   })
 
   const season = useMemo(() => {
