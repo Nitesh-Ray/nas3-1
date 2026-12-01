@@ -23,7 +23,7 @@ def training_history(db: Session = Depends(get_db)):
     """Model jis data par train hota hai (chart me asli line dikhane ke liye)."""
     df = gf.load_training_df(db)
     if df is None:
-        raise HTTPException(status_code=404, detail="Quarterly GDP data nahi mila.")
+        raise HTTPException(status_code=404, detail="No quarterly GDP data found.")
     return {
         "history": [
             {"ds": r.ds.strftime("%Y-%m-%d"), "quarter": gf.fiscal_label(r.ds), "y": float(r.y)}

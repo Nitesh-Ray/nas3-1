@@ -35,7 +35,7 @@ export async function gql<T>(query: string): Promise<T> {
       body: JSON.stringify({ query }),
     })
   } catch {
-    throw new NetworkError('Backend tak nahi pahunch paaye. Kya uvicorn chal raha hai?')
+    throw new NetworkError('Could not reach the backend. Is uvicorn running?')
   }
   const body = (await res.json()) as { data?: T; errors?: { message: string }[] }
   if (body.errors?.length || !body.data) {

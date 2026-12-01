@@ -109,7 +109,7 @@ export default function Dashboard() {
       <PageHeader
         eyebrow="002 / Macro indicators"
         title={<>MACRO <span className="bg-volt px-2 text-black">DASHBOARD</span></>}
-        subtitle="India ki economy ka size, growth, forecast aur structure. Har card ke (i) par hover karo, matlab mil jayega."
+        subtitle="India's economy at a glance: size, growth, forecast and structure. Hover the (i) icon on any card for a plain-language definition."
         chibi="magnifying"
       >
         <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -183,7 +183,7 @@ export default function Dashboard() {
         <ChartCard
           title="GDP trend"
           tip="current"
-          how="Hari dashed line us saal ke bhaav par GDP hai, kaali line mehngai hata kar. Dono ka gap mehngai ka asar hai."
+          how="The green dashed line is GDP at that year's prices; the black line removes inflation. The gap between them is the effect of inflation."
         >
           <Panel q={annual} ok={v.trend.length > 0}>
             <TrendChart data={v.trend} />
@@ -192,7 +192,7 @@ export default function Dashboard() {
         <ChartCard
           title="GDP growth rate (YoY)"
           tip="growthRate"
-          how="Hara bar = economy badhi, laal = sikudi. FY2020-21 ka laal bar pandemic ka asar hai."
+          how="Green bar = the economy grew, red = it shrank. The red bar in FY2020-21 is the pandemic effect."
           delay={0.05}
         >
           <Panel q={growthQ} ok={growth.length > 1}>
@@ -206,7 +206,7 @@ export default function Dashboard() {
       <ChartCard
         title="Quarterly GDP + Prophet forecast"
         tip="confidence"
-        how="Kaali line asli quarterly GDP hai, hari dashed line model ka andaza. Peela band range dikhata hai: asli value usually isi ke andar aati hai."
+        how="The black line is actual quarterly GDP and the green dashed line is the model's estimate. The yellow band is the range: the real value usually lands inside it."
         action={<Badge variant="cobalt">Prophet · 4 quarters</Badge>}
       >
         <Panel
@@ -218,9 +218,9 @@ export default function Dashboard() {
       </ChartCard>
       <div className="grid gap-8 lg:grid-cols-2">
         <ChartCard
-          title="Backtest: model ki report card"
+          title="Backtest: the model's report card"
           tip="backtest"
-          how="Ek poora saal chhupa ke model se predict karwaya, phir asli se milaya. Dono lines jitni paas, model utna achha."
+          how="We hid one full year, asked the model to predict it, then compared with reality. The closer the two lines, the better the model."
           action={backtest.data && <Badge variant="volt">MAE ₹{(backtest.data.metrics.mae / 1e5).toFixed(1)}L</Badge>}
         >
           <Panel q={backtest} ok={(backtest.data?.details.length ?? 0) > 0}>
@@ -230,7 +230,7 @@ export default function Dashboard() {
         <ChartCard
           title="Quarterly GDP: current vs constant"
           tip="seasonality"
-          how="Quarters me todne par har saal ka pattern dikhta hai: kuch quarters hamesha upar rehte hain."
+          how="Splitting by quarter reveals the yearly pattern: some quarters are consistently higher."
           delay={0.05}
         >
           <Panel q={quarterly} ok={quarters.length > 0}>
@@ -245,7 +245,7 @@ export default function Dashboard() {
         <ChartCard
           title={`Top sectors by GVA ${v.sYear ?? ''}`}
           tip="gva"
-          how="Latest saal me kaun se sector sabse zyada value jod rahe hain (constant price)."
+          how="Which sectors add the most value in the latest year (constant price)."
         >
           <Panel q={annual} ok={v.sectorVals.length > 0}>
             <SectorChart data={v.sectorVals.slice(0, 10)} />
@@ -253,7 +253,7 @@ export default function Dashboard() {
         </ChartCard>
         <ChartCard
           title="Sector share of GVA"
-          how="Economy ka structure: kitna hissa kis sector se aata hai. Chhote sectors 'Others' me jode hain."
+          how="The structure of the economy: how much each sector contributes. Small sectors are grouped under 'Others'."
           delay={0.05}
         >
           <Panel q={annual} ok={v.donut.length > 0}>
@@ -265,7 +265,7 @@ export default function Dashboard() {
       <ChartCard
         title="Expenditure components"
         tip="expenditure"
-        how="GDP kharch ke hisaab se: consumption + investment + sarkari kharch + exports. Imports ghatta hai, isliye laal dashed line alag hai."
+        how="GDP by spending: consumption + investment + government spending + exports. Imports are subtracted, so they appear as the separate red dashed line."
       >
         <Panel q={annual} ok={v.expenditure.length > 0}>
           <ExpenditureChart data={v.expenditure} />
@@ -276,13 +276,13 @@ export default function Dashboard() {
         <ChartCard
           title="Trade balance"
           tip="tradeBalance"
-          how="Neela = exports, laal = imports. Kaali dashed line unka fark: zero se neeche matlab trade deficit."
+          how="Blue = exports, red = imports. The black dashed line is the difference: below zero means a trade deficit."
         >
           <Panel q={annual} ok={v.trade.length > 0}>
             <TradeChart data={v.trade} />
           </Panel>
         </ChartCard>
-        <ChartCard title="GDP kaise naapte hain?" tip="expenditure" delay={0.05}>
+        <ChartCard title="How is GDP measured?" tip="expenditure" delay={0.05}>
           <p className="mb-4 border-[3px] border-line bg-ink p-4 text-center font-mono text-lg font-bold text-paper">
             GDP = C + I + G + (X − M)
           </p>
@@ -301,7 +301,7 @@ export default function Dashboard() {
         <ChartCard
           title="Anomaly review"
           tip="anomaly"
-          how="Statistical rule se flag hui rows. OK = data sahi hai, REJECT = galat (soft delete, row DB me rehti hai). Live feed me event dikhega."
+          how="Rows flagged by a statistical rule. OK = the data is fine, REJECT = it is wrong (soft delete, the row stays in the database). The live feed shows the event."
           className="lg:col-span-2"
         >
           <AnomalyTable />
@@ -318,7 +318,7 @@ export default function Dashboard() {
               </a>
             </dl>
           ) : (
-            <p className="font-mono text-sm text-muted">Abhi koi ingestion nahi hui.</p>
+            <p className="font-mono text-sm text-muted">No ingestion has run yet.</p>
           )}
         </ChartCard>
       </div>

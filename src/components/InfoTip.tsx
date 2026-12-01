@@ -10,7 +10,7 @@ export default function InfoTip({ term }: { term: GlossaryKey }) {
       <TooltipTrigger asChild>
         <button
           type="button"
-          aria-label={`${g.term}: kya hai?`}
+          aria-label={`What is ${g.term}?`}
           className="ml-1.5 inline-flex align-middle text-muted transition-colors hover:text-cobalt"
         >
           <Info className="h-4 w-4" />

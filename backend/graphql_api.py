@@ -55,7 +55,7 @@ def compute_kpi_summary() -> KpiSummary:
             )
         ).all()
         if not gdp_rows:
-            raise ValueError("Abhi koi data nahi hai. Pehle ETL chalao: python -m etl.ingest")
+            raise ValueError("No data yet. Run the ETL first: python -m etl.ingest")
 
         by_year: dict[int, tuple[list[float], list[float]]] = defaultdict(lambda: ([], []))
         for year, cur, con in gdp_rows:

@@ -100,7 +100,7 @@ else:
     @app.get("/")
     def root():
         return {
-            "message": "NAS API chal rahi hai. UI yahan nahi hai.",
+            "message": "The NAS API is running. The UI is not served here.",
             "frontend": "http://localhost:5173  (npm run dev)",
             "docs": "/docs",
             "graphql": "/graphql",

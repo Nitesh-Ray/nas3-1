@@ -8,12 +8,12 @@ export default function AnomalyTable() {
   const review = useReview()
 
   if (q.isPending || q.error) return <QueryState isPending={q.isPending} error={q.error} />
-  if (q.data.items.length === 0) return <p className="font-mono text-sm text-muted">Koi anomaly review ke liye nahi bachi.</p>
+  if (q.data.items.length === 0) return <p className="font-mono text-sm text-muted">No anomalies left to review.</p>
 
   return (
     <div className="overflow-x-auto">
       <p className="mb-2 font-mono text-xs text-muted">
-        {q.data.total} rows flagged · top {q.data.items.length} dikh rahi hain
+        {q.data.total} rows flagged · showing top {q.data.items.length}
       </p>
       <table className="w-full border-2 border-line text-left font-mono text-xs">
         <thead className="bg-volt text-black">

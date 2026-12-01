@@ -86,7 +86,7 @@ def load_training_df(db: Session, base_year: str = "2011-12", max_year: int | No
 def fit_and_save(db: Session) -> dict:
     df = load_training_df(db)
     if df is None or len(df) < 8:
-        raise ValueError("Train karne ke liye kam se kam 8 quarters chahiye.")
+        raise ValueError("At least 8 quarters are needed to train the model.")
 
     model = _new_model()
     model.fit(df[["ds", "y"]])
@@ -105,7 +105,7 @@ def fit_and_save(db: Session) -> dict:
 
 def forecast(periods: int = 4) -> list[dict]:
     if not MODEL_PATH.exists():
-        raise FileNotFoundError("Model abhi train nahi hua. Pehle ingestion chalao ya POST /api/forecast/train.")
+        raise FileNotFoundError("The model is not trained yet. Run the ingestion first or call POST /api/forecast/train.")
     model = model_from_json(MODEL_PATH.read_text())
     future = model.make_future_dataframe(periods=periods, freq="QS", include_history=False)
     pred = model.predict(future)
@@ -125,19 +125,19 @@ def backtest(db: Session, test_year: int | None = None) -> dict:
     """Ek poora saal chhupao, usse pehle tak train karo, us saal ko predict karke asli se milao."""
     df = load_training_df(db)
     if df is None:
-        raise ValueError("DB me quarterly GDP data nahi mila.")
+        raise ValueError("No quarterly GDP data found in the database.")
 
     counts = df.groupby("year_int").size()
     full_years = counts[counts == 4].index
     if len(full_years) == 0:
-        raise ValueError("Koi poora saal (4 quarters) nahi mila.")
+        raise ValueError("No complete year (4 quarters) found.")
     if test_year is None:
         test_year = int(full_years.max())
 
     train = df[df["year_int"] < test_year]
     test = df[df["year_int"] == test_year]
     if len(train) < 8 or test.empty:
-        raise ValueError(f"{test_year} ke liye backtest nahi ho sakta (train={len(train)}, test={len(test)}).")
+        raise ValueError(f"Cannot backtest {test_year} (train={len(train)}, test={len(test)}).")
 
     model = _new_model()
     model.fit(train[["ds", "y"]])

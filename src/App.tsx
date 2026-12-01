@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
+import Learn from './pages/Learn'
 import Narrative from './pages/Narrative'
 import Sectors from './pages/Sectors'
 import SectorDetail from './pages/SectorDetail'
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="sectors" element={<Sectors />} />
         <Route path="sectors/:name" element={<SectorDetail />} />
         <Route path="seasonality" element={<Seasonality />} />
+        <Route path="learn" element={<Learn />} />
       </Route>
     </Routes>
   )

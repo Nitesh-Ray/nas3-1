@@ -1,120 +1,120 @@
-// Economics ke basic terms. Tooltips (ⓘ) aur /learn page dono yahin se padhte hain.
+// Basic economics terms. Tooltips (ⓘ) and the /learn page both read from here.
 export interface GlossaryEntry {
   term: string
-  short: string // tooltip ke liye 1-2 line
-  long: string // Learn page ke liye
+  short: string // 1-2 lines, for tooltips
+  long: string // for the Learn page
 }
 
 export const GLOSSARY = {
   gdp: {
     term: 'GDP (Gross Domestic Product)',
-    short: 'Ek saal me desh ke andar bani saari final cheezon aur services ki kul keemat.',
-    long: 'Desh ki economy ka size. Jaise ek dukaan ki saal bhar ki total bikri. Isse economy kitni badi hai aur kitni tezi se badh rahi hai, dono pata chalta hai.',
+    short: 'The total value of all final goods and services produced inside a country in one year.',
+    long: 'The size of the economy. Think of it as the total yearly sales of a giant shop. It tells you how big the economy is and how fast it is growing.',
   },
   gva: {
     term: 'GVA (Gross Value Added)',
-    short: 'Kisi sector ne jo asli value jodi: uski bikri minus kachche maal ki lagat.',
-    long: 'GDP = GVA + product taxes − subsidies. GVA sector ke hisaab se dikhata hai ki kaun kitna yogdaan de raha hai (agriculture, manufacturing, services...). Jaise parathe wala: bikri ₹100, aata-aloo ₹40 to usne ₹60 ki value jodi.',
+    short: 'The real value a sector adds: its output minus the cost of raw materials it used.',
+    long: 'GDP = GVA + product taxes − subsidies. GVA shows how much each sector contributes (agriculture, manufacturing, services...). Example: a paratha seller sells ₹100 worth and spends ₹40 on flour and potatoes, so the value added is ₹60.',
   },
   current: {
     term: 'Current price',
-    short: 'Us saal ke bhaav par value. Isme mehngai bhi shamil hoti hai.',
-    long: 'Nominal value. Samosa ₹5 se ₹15 ho gaya to current price me value teen guna dikhegi, chahe bike utne hi samose.',
+    short: 'Value at the prices of that year, so it includes inflation.',
+    long: 'Nominal value. If a samosa goes from ₹5 to ₹15, value at current prices triples even if the same number of samosas were sold.',
   },
   constant: {
     term: 'Constant price',
-    short: 'Base year ke bhaav par value. Mehngai hatane ke baad ki asli growth.',
-    long: 'Real value. Sab saalon ko ek hi purane (base year ke) bhaav par naapte hain, taaki sirf maatra ka badlav dikhe. GDP growth hamesha constant price se dekhte hain.',
+    short: 'Value at base-year prices: real growth with inflation removed.',
+    long: 'Real value. Every year is measured at the same old (base year) prices, so only the change in quantity shows. GDP growth is always read at constant prices.',
   },
   baseYear: {
     term: 'Base year',
-    short: 'Wo saal jiske bhaav constant price ke liye standard maane jaate hain (2011-12 ya 2022-23).',
-    long: 'Hisaab ka reference saal. India ne base year 2011-12 se 2022-23 kiya hai, isliye data me dono series milti hain. Dono ko mila ke compare karna galat hoga.',
+    short: 'The reference year whose prices are used for constant-price figures (2011-12 or 2022-23).',
+    long: 'India has moved its base year from 2011-12 to 2022-23, so the data holds both series. Mixing the two in one comparison would be wrong.',
   },
   fiscalYear: {
     term: 'Fiscal year (FY)',
-    short: 'India me April se March tak. FY 2022-23 = Apr 2022 se Mar 2023.',
+    short: 'In India it runs April to March. FY 2022-23 = April 2022 to March 2023.',
     long: 'Quarters: Q1 = Apr–Jun, Q2 = Jul–Sep, Q3 = Oct–Dec, Q4 = Jan–Mar.',
   },
   yoy: {
     term: 'YoY (Year on Year)',
-    short: 'Pichle saal ke muqable % badlav.',
-    long: 'Saal-dar-saal growth. Seasonality hat jati hai kyunki hum same period ko compare karte hain.',
+    short: 'Percentage change compared with the previous year.',
+    long: 'Year-over-year growth. Seasonality drops out because the same period is compared.',
   },
   growthRate: {
     term: 'GDP growth rate',
-    short: 'Real GDP (constant price) pichle saal se kitne % badhi.',
-    long: 'Negative growth = economy sikudi (jaise FY2020-21 me pandemic ki wajah se).',
+    short: 'How much real GDP (constant price) grew versus the previous year, in %.',
+    long: 'Negative growth means the economy shrank (as in FY2020-21 because of the pandemic).',
   },
   lakhCrore: {
     term: 'Lakh crore (₹ L Cr)',
-    short: '1 lakh crore = 1,00,000 crore = 10 trillion rupaye (10¹²).',
-    long: 'India me bade numbers lakh aur crore me likhte hain. Data ₹ Crore me hai, charts me padhne me aasan banane ke liye lakh crore dikhaya hai.',
+    short: '1 lakh crore = 1,00,000 crore = 10 trillion rupees (10¹²).',
+    long: 'India writes big numbers in lakhs and crores. The data is in ₹ crore; charts show lakh crore to keep numbers readable.',
   },
   pfce: {
     term: 'PFCE',
-    short: 'Private Final Consumption Expenditure: ghar-parivaron ka khana, kapde, kiraya, sab kharch.',
-    long: 'India ke GDP ka sabse bada hissa (lagbhag 55-60%). Isse demand ka andaza lagta hai.',
+    short: 'Private Final Consumption Expenditure: what households spend on food, clothes, rent and more.',
+    long: 'The largest part of India\'s GDP (roughly 55-60%). A good gauge of demand.',
   },
   gfce: {
     term: 'GFCE',
-    short: 'Government Final Consumption Expenditure: sarkar ka tankhwah aur services par kharch.',
-    long: 'Sarkar ka rozmarra kharch (investment alag hai).',
+    short: 'Government Final Consumption Expenditure: government spending on salaries and services.',
+    long: 'The government\'s day-to-day spending (investment is counted separately).',
   },
   gfcf: {
     term: 'GFCF',
-    short: 'Gross Fixed Capital Formation: factory, sadak, machine jaise investment par kharch.',
-    long: 'Economy ki aage ki capacity banata hai. Ise investment ka sabse achha sanket maana jaata hai.',
+    short: 'Gross Fixed Capital Formation: spending on factories, roads, machines and other investment.',
+    long: 'Builds the economy\'s future capacity. It is the best single signal of investment.',
   },
   expenditure: {
     term: 'Expenditure approach',
-    short: 'GDP = C + I + G + (X − M): consumption + investment + sarkari kharch + (exports − imports).',
-    long: 'GDP ko naapne ke teen tareeke hain: production (GVA), expenditure aur income. Yahan expenditure wala dikhaya hai.',
+    short: 'GDP = C + I + G + (X − M): consumption + investment + government spending + (exports − imports).',
+    long: 'GDP can be measured three ways: production (GVA), expenditure and income. This dashboard shows the expenditure approach.',
   },
   tradeBalance: {
     term: 'Trade balance',
-    short: 'Exports minus imports. Negative ho to imports zyada (trade deficit).',
-    long: 'India aam taur par deficit me rehta hai (tel aur electronics ke imports ki wajah se).',
+    short: 'Exports minus imports. Negative means imports are higher (a trade deficit).',
+    long: 'India usually runs a deficit, largely because of oil and electronics imports.',
   },
   seasonality: {
     term: 'Seasonality',
-    short: 'Har saal dohrane wala pattern, jaise festive quarter me zyada activity.',
-    long: 'Prophet jaise models trend aur seasonality alag karte hain. Yahan simple tareeka: quarter ÷ saal ka average.',
+    short: 'A pattern that repeats every year, such as higher activity in the festive quarter.',
+    long: 'Models like Prophet separate trend from seasonality. Here we use a simple method: quarter ÷ yearly average.',
   },
   forecast: {
     term: 'Prophet forecast',
-    short: 'Pichle data ke trend aur seasonality se aage ke quarters ka andaza.',
-    long: 'Meta ka open-source time-series model. Ye trend + seasonality + noise me data ko todta hai. Andaza hai, guarantee nahi.',
+    short: 'An estimate of upcoming quarters based on past trend and seasonality.',
+    long: 'An open-source time-series model from Meta. It splits data into trend + seasonality + noise. It is an estimate, not a guarantee.',
   },
   confidence: {
     term: 'Confidence band',
-    short: 'Forecast ki range: asli value isi band ke andar aane ki sambhavna zyada hai.',
-    long: 'Mausam vibhag "30°C" nahi, "28 se 32°C" bolta hai. Band jitni chaudi, andaza utna anishchit.',
+    short: 'The forecast range: the real value is most likely to land inside this band.',
+    long: 'A weather office says "28 to 32°C", not just "30°C". The wider the band, the less certain the estimate.',
   },
   backtest: {
     term: 'Backtest',
-    short: 'Ek saal chhupa ke predict karo, phir asli se milao. Model ki report card.',
-    long: 'Time series me hamesha past se train aur future par test karte hain. Shuffle karna cheating hai.',
+    short: 'Hide one year, predict it, then compare with reality. The model\'s report card.',
+    long: 'With time series you always train on the past and test on the future. Shuffling the data would be cheating.',
   },
   mape: {
     term: 'MAPE',
-    short: 'Mean Absolute Percentage Error: model ka average galti % me.',
-    long: '3% se kam ho to smooth data (GDP) ke liye achha maana jata hai.',
+    short: 'Mean Absolute Percentage Error: the model\'s average miss, in %.',
+    long: 'Under 3% is generally considered good for smooth data such as GDP.',
   },
   mae: {
     term: 'MAE / RMSE',
-    short: 'Average galti (₹ me). RMSE bade errors ko zyada saza deta hai.',
-    long: 'MAE = |asli − andaza| ka average. RMSE = errors ke square ke average ka root.',
+    short: 'Average miss in rupees. RMSE punishes big misses more.',
+    long: 'MAE = average of |actual − predicted|. RMSE = square root of the average squared error.',
   },
   anomaly: {
     term: 'Anomaly',
-    short: 'Aisi value jo apni series ke baaki points se bahut alag hai. Galti ya asli jhatka, review karna padta hai.',
-    long: 'Hum IQR rule use karte hain: Q1 − 1.5×IQR se neeche ya Q3 + 1.5×IQR se upar. Flag hoti hain, delete nahi.',
+    short: 'A value far from the rest of its series. It could be an error or a real shock, so it needs review.',
+    long: 'We use the IQR rule: below Q1 − 1.5×IQR or above Q3 + 1.5×IQR. Rows are flagged, never deleted.',
   },
   provenance: {
     term: 'Data provenance',
-    short: 'Har number ka source: kaun si file (hash), kab ingest hui.',
-    long: 'Data quality aur auditing ke liye zaroori. Har row apne ingestion run se judi hai.',
+    short: 'The source of every number: which file (hash) and when it was ingested.',
+    long: 'Essential for data quality and auditing. Every row is linked to the ingestion run that loaded it.',
   },
 } satisfies Record<string, GlossaryEntry>
 

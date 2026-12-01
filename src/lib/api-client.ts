@@ -36,7 +36,7 @@ async function doFetch<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(BASE + path, init)
   } catch {
-    throw new NetworkError('Backend tak nahi pahunch paaye. Kya uvicorn chal raha hai?')
+    throw new NetworkError('Could not reach the backend. Is uvicorn running?')
   }
   if (!res.ok) {
     let detail = res.statusText

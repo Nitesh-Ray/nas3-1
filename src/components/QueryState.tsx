@@ -10,7 +10,7 @@ export default function QueryState({
   if (error) {
     return (
       <p className="font-mono text-sm text-debit">
-        {error instanceof Error ? error.message : 'Kuch gadbad hui'}
+        {error instanceof Error ? error.message : 'Something went wrong'}
       </p>
     )
   }

@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import Card from '../components/Card'
+import Chibi from '../components/Chibi'
+import Reveal from '../components/Reveal'
+import { Badge } from '../components/ui/badge'
 import Odometer from '../components/Odometer'
 import { useKpi } from '../hooks/useKpi'
 import { useLedgerFeed } from '../hooks/useLedgerFeed'
@@ -13,10 +16,11 @@ const KIND_STYLE: Record<string, string> = {
 }
 
 const ENTRIES = [
-  { to: '/narrative', tag: '+ CREDIT', tagClass: 'bg-mint text-black', icon: '📖', title: 'The Long Arc', text: 'Ek chart, paanch chapters: GDP ki kahani, pandemic ke jhatke se trade tak.' },
-  { to: '/dashboard', tag: 'DATA', tagClass: 'bg-cobalt text-white', icon: '📈', title: 'Macro Dashboard', text: 'GDP, Prophet forecast, sector GVA aur anomaly review ek jagah.' },
-  { to: '/sectors', tag: 'DEEP DIVE', tagClass: 'bg-paper text-ink', icon: '🏭', title: 'Sectors', text: 'Kaun sa sector badh raha hai, kaun ghat raha hai. Kisi par bhi click karke andar jao.' },
-  { to: '/seasonality', tag: 'PATTERN', tagClass: 'bg-volt text-black', icon: '🔁', title: 'Seasonality', text: 'Kis quarter me economy saal ke average se upar ya neeche rehti hai.' },
+  { to: '/narrative', tag: '+ CREDIT', tagClass: 'bg-mint text-black', icon: '📖', title: 'The Long Arc', text: 'One chart, five chapters: the story of GDP, from the pandemic shock to trade.' },
+  { to: '/dashboard', tag: 'DATA', tagClass: 'bg-cobalt text-white', icon: '📈', title: 'Macro Dashboard', text: 'GDP, Prophet forecast, sector GVA and anomaly review in one place.' },
+  { to: '/sectors', tag: 'DEEP DIVE', tagClass: 'bg-paper text-ink', icon: '🏭', title: 'Sectors', text: 'Which sectors are growing and which are shrinking. Click any sector to dive in.' },
+  { to: '/seasonality', tag: 'PATTERN', tagClass: 'bg-volt text-black', icon: '🔁', title: 'Seasonality', text: 'Which quarters run above or below the yearly average.' },
+  { to: '/learn', tag: 'START HERE', tagClass: 'bg-alert text-white', icon: '🎓', title: 'Learn the basics', text: 'Terms like GDP, GVA and constant price in plain language, and how this project is built.' },
 ]
 
 export default function Home() {
@@ -27,7 +31,8 @@ export default function Home() {
   return (
     <div className="space-y-16">
       {/* ---- Hero ---- */}
-      <section className="space-y-8 border-b-[3px] border-line pb-14">
+      <section className="relative space-y-8 border-b-[3px] border-line pb-14">
+        <Chibi name="accountant" size={230} className="absolute right-0 top-0 hidden lg:block" />
         <div className="eyebrow">
           <span className={`live-dot ${feed.status === 'offline' ? '!animate-none opacity-30' : ''}`} />
           {feed.status === 'live' ? 'Live ledger feed' : feed.status === 'connecting' ? 'Connecting…' : 'Feed offline'}
@@ -52,7 +57,7 @@ export default function Home() {
 
         {kpi.isError && (
           <p className="font-mono text-sm text-debit">
-            {kpi.error instanceof Error ? kpi.error.message : 'KPI load nahi hua'}
+            {kpi.error instanceof Error ? kpi.error.message : 'Could not load KPIs'}
           </p>
         )}
         <p className="font-mono text-sm uppercase tracking-wide text-muted">
@@ -75,7 +80,7 @@ export default function Home() {
       <section className="grid gap-6 lg:grid-cols-[2fr_1fr]">
         <Card title="Live ledger feed · GraphQL subscription">
           {feed.events.length === 0 ? (
-            <p className="font-mono text-sm text-muted">Events ka intezaar…</p>
+            <p className="font-mono text-sm text-muted">Waiting for events…</p>
           ) : (
             <ul className="space-y-2">
               {feed.events.map((e, i) => (
@@ -90,10 +95,10 @@ export default function Home() {
             </ul>
           )}
         </Card>
-        <Card title="Isko live kaise dekhein">
+        <Card title="How to see it live">
           <p className="text-sm text-muted">
-            Dashboard par kisi anomaly ko <b>OK</b> ya <b>REJECT</b> karo, ya terminal me{' '}
-            <code className="font-mono">uv run python -m etl.ingest</code> chalao. Event yahan turant dikhega, bina refresh.
+            Click <b>OK</b> or <b>REJECT</b> on an anomaly in the Dashboard, or run{' '}
+            <code className="font-mono">uv run python -m etl.ingest</code> in a terminal. The event shows up here instantly, no refresh.
           </p>
         </Card>
       </section>
@@ -103,9 +108,10 @@ export default function Home() {
         <div className="mb-8 border-b-[3px] border-line pb-3 font-mono text-xs uppercase tracking-[0.15em]">
           002 / Ledger entries
         </div>
-        <div className="grid gap-8 md:grid-cols-2">
-          {ENTRIES.map((e) => (
-            <Link key={e.to} to={e.to} className="b-card">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {ENTRIES.map((e, i) => (
+            <Reveal key={e.to} delay={i * 0.06} className="h-full">
+            <Link to={e.to} className="b-card h-full">
               <span className={`absolute right-0 top-0 border-b-[3px] border-l-[3px] border-line px-3 py-2 font-mono text-xs font-bold tracking-wider ${e.tagClass}`}>
                 {e.tag}
               </span>
@@ -113,9 +119,26 @@ export default function Home() {
               <h3 className="mb-2 font-display text-2xl leading-tight">{e.title}</h3>
               <p className="text-sm text-muted">{e.text}</p>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>
+
+      {/* ---- Built with ---- */}
+      <Reveal>
+        <section className="border-[3px] border-line bg-ink p-6 text-paper shadow-[8px_8px_0_var(--cobalt)]">
+          <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.15em]">Built with</p>
+          <div className="flex flex-wrap gap-2">
+            {['FastAPI', 'PostgreSQL', 'GraphQL', 'WebSocket', 'Prophet', 'pandas', 'React 19', 'TypeScript', 'Recharts', 'GSAP', 'Docker', 'pytest'].map((t) => (
+              <Badge key={t} variant="volt">{t}</Badge>
+            ))}
+          </div>
+          <p className="mt-4 text-sm opacity-80">
+            Idempotent ETL, anomaly review, a live GraphQL feed and time-series forecasting. See the{' '}
+            <Link to="/learn" className="underline decoration-2 hover:bg-volt hover:text-black">Learn</Link> page for details.
+          </p>
+        </section>
+      </Reveal>
     </div>
   )
 }

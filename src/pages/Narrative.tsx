@@ -6,6 +6,7 @@ import SectorChart from '../components/charts/SectorChart'
 import TradeChart, { type TradePoint } from '../components/charts/TradeChart'
 import TrendChart from '../components/charts/TrendChart'
 import QueryState from '../components/QueryState'
+import PageHeader from '../components/PageHeader'
 import { useAllData } from '../hooks/useApi'
 import {
   annualSeries,
@@ -24,32 +25,32 @@ const CHAPTERS = [
   {
     title: 'The Long Arc',
     label: 'GDP over time: current vs constant price',
-    text: 'Hari dashed line us saal ke bhaav par GDP hai, kaali line mehngai hata kar. Dono ka gap mehngai ka asar hai. Asli expansion kaali line se dikhta hai.',
+    text: 'The green dashed line is GDP at the prices of that year; the black line removes inflation. The gap between them is the effect of inflation. Real expansion shows in the black line.',
   },
   {
     title: 'The Shock',
     label: 'GDP growth, year on year',
-    text: 'FY2020-21 me pandemic ne growth ko negative kar diya. Laal bar dhundo, aur uske baad wapas hare bars dekho.',
+    text: 'In FY2020-21 the pandemic pushed growth negative. Find the red bar, then watch the green bars return.',
   },
   {
     title: 'The Engine',
     label: 'Top sectors by GVA, latest year',
-    text: 'Aaj ki economy kin sectors par tiki hai? Latest saal ke sabse bade sectors, value-added ke hisaab se.',
+    text: 'Which sectors does the economy rest on today? The largest sectors in the latest year, by value added.',
   },
   {
     title: 'Seasonality',
-    label: 'Quarter vs saal ka average',
-    text: 'Economy har quarter barabar nahi chalti. Kuch quarters saal ke average se upar rehte hain (tyohaar, fasal, sarkari kharch), kuch neeche.',
+    label: 'Quarter vs yearly average',
+    text: 'The economy does not run evenly every quarter. Some quarters sit above the yearly average (festivals, harvest, government spending), others below.',
   },
   {
     title: 'Trade Balance',
     label: 'Exports vs imports',
-    text: 'Ghar ke andar growth ke neeche trade ka hisaab chhupa hai. Imports exports se zyada hon to kaali line zero se neeche jaati hai.',
+    text: 'Beneath domestic growth sits the trade ledger. When imports exceed exports, the black line drops below zero.',
   },
 ]
 
 function Empty() {
-  return <p className="py-16 text-center font-mono text-sm text-muted">Is chapter ke liye data nahi mila.</p>
+  return <p className="py-16 text-center font-mono text-sm text-muted">No data found for this chapter.</p>
 }
 
 export default function Narrative() {
@@ -105,13 +106,12 @@ export default function Narrative() {
 
   return (
     <div className="space-y-10">
-      <header className="space-y-4">
-        <div className="eyebrow">001 / Narrative</div>
-        <h1 className="font-display text-4xl leading-none md:text-6xl">
-          INDIA&apos;S <span className="bg-volt px-2 text-black">ECONOMIC ENGINE</span>
-        </h1>
-        <p className="max-w-xl text-muted">Ek chart, paanch chapters. Neeche ka card chuno, chart badal jayega.</p>
-      </header>
+      <PageHeader
+        eyebrow="001 / Narrative"
+        title={<>INDIA&apos;S <span className="bg-volt px-2 text-black">ECONOMIC ENGINE</span></>}
+        subtitle="One chart, five chapters. Pick a card below and the chart changes."
+        chibi="narrative"
+      />
 
       {/* Chart panel */}
       <section className="border-[3px] border-line bg-paper p-4 shadow-[8px_8px_0_var(--line)] md:p-6">
@@ -152,7 +152,7 @@ export default function Narrative() {
       </section>
 
       <p className="font-mono text-sm">
-        Ab khud khod ke dekho:{' '}
+        Now explore it yourself:{' '}
         <Link to="/dashboard" className="underline decoration-2 hover:bg-volt hover:text-black">
           Dashboard
         </Link>{' '}

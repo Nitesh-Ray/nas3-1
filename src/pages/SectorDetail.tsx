@@ -44,7 +44,7 @@ export default function SectorDetail() {
       <QueryState isPending={gva.isPending} error={gva.error} />
 
       {!gva.isPending && !gva.error && !view.found && (
-        <p className="font-mono text-sm text-debit">"{name}" naam ka koi sector nahi mila.</p>
+        <p className="font-mono text-sm text-debit">No sector named "{name}" was found.</p>
       )}
 
       {view.found && view.latest && (
@@ -58,18 +58,18 @@ export default function SectorDetail() {
             </Card>
             <Card title="Share of all sectors">
               <p className="font-display text-3xl">{view.share == null ? '—' : `${view.share.toFixed(1)}%`}</p>
-              <p className="text-sm text-muted">constant price, latest saal</p>
+              <p className="text-sm text-muted">constant price, latest year</p>
             </Card>
             <Card title="Rank by size">
               <p className="font-display text-3xl">{view.rank > 0 ? `#${view.rank}` : '—'}</p>
-              <p className="text-sm text-muted">{view.count} sectors me se</p>
+              <p className="text-sm text-muted">out of {view.count} sectors</p>
             </Card>
           </div>
 
           <Card title="GVA over time: constant vs current price">
             <TrendChart data={view.trend} />
             <p className="mt-3 max-w-2xl text-sm text-muted">
-              Dono lines ka gap mehngai dikhata hai. Asli growth hamesha constant price (kaali line) se dekhte hain.
+              The gap between the two lines is inflation. Real growth is always read from the constant price (black) line.
             </p>
           </Card>
 
